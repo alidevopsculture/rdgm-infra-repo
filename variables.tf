@@ -1,7 +1,7 @@
 variable "aws_region" {
-    description = "The AWS region to deploy resources in"
-    type        = string
-    default     = "ap-south-1"
+  description = "The AWS region to deploy resources in"
+  type        = string
+  default     = "ap-south-1"
 }
 
 variable "vpc_cidr" {
@@ -12,5 +12,5 @@ variable "vpc_cidr" {
 variable "environment" {
   type        = string
   description = "Environment ka naam jaise dev, stage, ya prod"
-  default     = "production" 
+  default     = "production"
 }
