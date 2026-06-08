@@ -1,0 +1,42 @@
+name: "Terraform Infrastructure Automation"
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  terraform:
+    name: "Terraform Apply"
+    runs-on: ubuntu-latest
+
+    env:
+      AWS_REGION: "ap-south-1"
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+
+    steps: 
+      # 1. Checkout repository code inside runners
+      - name: "Checkout Repository"  
+        uses: actions/checkout@v4
+
+      # 2. Install and setup specific fixed Terraform binary engine
+      - name: "Setup Terraform CLI"  
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.5.0"
+
+      # 3. Format verify checking parameter bounds
+      - name: Terraform Format Check
+        run: terraform fmt -check
+
+      # 4. Connect with S3 remote state and download configurations
+      - name: Initialize Backend Module
+        run: terraform init
+
+      # 5. Output full calculated blueprint to logs
+      - name: Generate Dry-Run Plan
+        run: terraform plan
+        
+      # 6. Final Execution Layer - builds real VPC, ECR & EKS clusters automatic
+      - name: Execute Live Infrastructure Changes
+        run: terraform apply -auto-approve

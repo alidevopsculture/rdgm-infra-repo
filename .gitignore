@@ -1,0 +1,14 @@
+# Local .terraform directories containing binaries
+.terraform/
+
+# Hide lock files and local logs
+*.log
+*.tfstate
+*.tfstate.backup
+.terraform.lock.hcl
+
+# Crash log files
+crash.log
+
+# Exclude sensitive local variables if any
+*.tfvars
